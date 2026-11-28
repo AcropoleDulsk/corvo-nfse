@@ -687,7 +687,7 @@
       "api_key": { "created": "Created an API key", "revoked": "Revoked an API key" },
       "agent": { "connected": "Connected an agent", "disconnected": "Disconnected an agent" },
       "accountant": { "package_sent": "Sent the package to the accountant", "email_changed": "Changed the accountant's email" },
-      "integration": { "sale_resolved": "Completed an integration sale", "sale_ignored": "Ignored an integration sale" }
+      "integration": { "sale_resolved": "Completed an integration sale", "sale_ignored": "Ignored an integration sale", "connection_activated": "Activated an integration", "connection_paused": "Paused an integration", "connection_disconnected": "Disconnected an integration", "credentials_changed": "Changed integration credentials" }
     }
   },
   "Members": {
@@ -2370,6 +2370,8 @@
     "connection_webhook_secret_missing": "Paste the webhook secret (whsec_...) to activate.",
     "stripe_secret_key_rejected": "Do not use the secret key (sk_). Create a read-only restricted key (rk_) in Stripe.",
     "connection_state_invalid": "This action is not possible in the connection's current state.",
+    "connection_state_changed": "The connection changed while this was running. Try again.",
+    "test_queue_busy": "You already have many test invoices waiting. Try again in a moment.",
     "operation_has_invoice": "This operation already has an invoice.",
     "operation_not_found": "Operation not found.",
     "operation_not_resolvable": "This sale is not waiting for data. Refresh the page.",

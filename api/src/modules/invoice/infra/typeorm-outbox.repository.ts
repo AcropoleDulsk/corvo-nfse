@@ -112,15 +112,23 @@ export class TypeOrmOutboxRepository implements IOutboxRepository {
     limit: number,
     leaseUntil: Date,
   ): Promise<OutboxMessage[]> {
+    // Fair between tenants: each tenant's oldest message comes first, then each one's second, and
+    // so on (`rn`). One tenant with a huge backlog cannot fill the batch while others wait, and
+    // when only one tenant has work it still gets the whole batch.
     const raw: unknown = await this.dataSource.query(
-      `WITH due AS (
-         SELECT id FROM ${this.table()}
+      `WITH ranked AS (
+         SELECT id, available_at,
+                row_number() OVER (PARTITION BY tenant_id ORDER BY available_at) AS rn
+         FROM ${this.table()}
          WHERE environment = $4
            AND ((status = 'pending' AND available_at <= $1)
              OR (status = 'claimed' AND lease_until < $1))
-         ORDER BY available_at
+       ),
+       due AS (
+         SELECT o.id FROM ${this.table()} o JOIN ranked r ON r.id = o.id
+         ORDER BY r.rn, o.available_at
          LIMIT $2
-         FOR UPDATE SKIP LOCKED
+         FOR UPDATE OF o SKIP LOCKED
        )
        UPDATE ${this.table()} m
        SET status = 'claimed', lease_until = $3, attempts = m.attempts + 1, updated_at = $1
