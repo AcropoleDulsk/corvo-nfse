@@ -2280,6 +2280,7 @@
     "clear": "Remover código selecionado"
   },
   "ApiErrors": {
+    "unsubscribe_link_invalid": "Este link não é válido. Você pode desligar o resumo semanal em Configurações.",
     "proxy_route_unavailable": "Esta ação não está disponível agora. Avise o suporte da Corvo.",
     "invoice_note_environment_mismatch": "Não é possível cancelar ou substituir esta nota: o arquivo guardado é de outro ambiente (teste ou produção) do que o da nota. Fale com o suporte.",
     "portal_nfse_wrong_environment": "Esta nota foi encontrada no portal em outro ambiente (teste ou produção) do que o da empresa. Confira o ambiente e tente de novo.",
@@ -3898,6 +3899,19 @@
     "missing": "Link de convite incompleto. Abra o link do e-mail novamente.",
     "failed": "Não foi possível aceitar o convite. Tente novamente."
   },
+  "Unsubscribe": {
+    "ask": "Parar de receber o resumo semanal por e-mail? Você pode voltar a receber quando quiser.",
+    "confirm": "Confirmar: parar de receber o resumo semanal",
+    "undo": "Voltar a receber",
+    "resubscribed": "Pronto. Você vai voltar a receber o resumo semanal.",
+    "title": "Resumo semanal",
+    "working": "Desligando o resumo semanal…",
+    "done": "Pronto. Você não vai mais receber o resumo semanal.",
+    "doneHint": "Mudou de ideia? Ative de novo em Configurações, no seu perfil.",
+    "failed": "Este link não é válido ou já expirou. Você pode desligar o resumo semanal em Configurações.",
+    "retry": "Tentar de novo",
+    "goToApp": "Ir para a Corvo"
+  },
   "Profile": {
     "title": "Seu perfil",
     "subtitle": "Entrou como {email}. Seu nome aparece nos convites e nos e-mails que você envia.",
@@ -3908,7 +3922,10 @@
     "promptTitle": "Como podemos te chamar?",
     "promptBody": "Seu nome aparece para sua equipe, nos convites que você envia e nos e-mails que o Corvo manda para você.",
     "continue": "Continuar",
-    "skip": "Agora não"
+    "skip": "Agora não",
+    "weeklySummaryLabel": "Receber resumo semanal por e-mail",
+    "weeklySummaryHint": "Um recado curto toda sexta, às 16h, com a sua semana de notas.",
+    "weeklySummaryFailed": "Não foi possível salvar. Tente novamente."
   },
   "ManualReview": {
     "askAdmin": "Peça a um admin da conta para resolver esta nota.",
